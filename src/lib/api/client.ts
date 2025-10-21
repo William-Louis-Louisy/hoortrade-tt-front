@@ -7,11 +7,12 @@ export async function apiFetch<T>(
   endpoint: string,
   options?: RequestInit
 ): Promise<T> {
+  const hasBody = typeof options?.body !== "undefined";
   const res = await fetch(`${API_URL}${endpoint}`, {
     ...options,
     credentials: "include",
     headers: {
-      "Content-Type": "application/json",
+      ...(hasBody ? { "Content-Type": "application/json" } : {}),
       ...(options?.headers || {}),
     },
   });
