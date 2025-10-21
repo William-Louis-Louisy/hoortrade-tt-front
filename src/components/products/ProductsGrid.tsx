@@ -30,6 +30,7 @@ export default function ProductsGrid({
                 alt={product.description}
                 src={product.image}
                 className="h-full w-full object-cover object-center lg:h-full lg:w-full"
+                unoptimized
                 width={500}
                 height={500}
               />
